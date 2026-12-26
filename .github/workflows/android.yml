@@ -11,6 +11,9 @@ jobs:
       - name: Descargar proyecto
         uses: actions/checkout@v4
 
+      - name: Descomprimir proyecto
+        run: unzip -o MiBandaVirtual_Android_CloudBuild.zip -d .
+
       - name: Configurar Java
         uses: actions/setup-java@v4
         with:
@@ -19,6 +22,8 @@ jobs:
 
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
       - name: Instalar Android SDK
         uses: android-actions/setup-android@v3
@@ -28,9 +33,10 @@ jobs:
 
       - name: Compilar APK
         run: gradle assembleDebug
+        working-directory: MiBandaVirtual
 
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
           name: MiBandaVirtual-debug
-          path: app/build/outputs/apk/debug/*.apk
+          path: MiBandaVirtual/app/build/outputs/apk/debug/*.apk
